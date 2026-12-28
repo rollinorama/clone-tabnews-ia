@@ -12,14 +12,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "next": "16.2.12",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.12",
+    "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
