@@ -29,7 +29,7 @@ export default async function Home() {
       }}
     >
       <Confete />
-      <h1>Em Construção</h1>
+      <h1>Home quebrada de proposito</h1>
       <p>
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
