@@ -1,0 +1,20 @@
+name: clone-tabnews-ia
+
+services:
+  database:
+    image: postgres:19.0-alpine
+    env_file: .env.development
+    healthcheck:
+      # -h força TCP: durante a inicialização o servidor só atende via socket
+      test: pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # A partir do Postgres 18 o volume é montado aqui, e não em .../data
+      - database:/var/lib/postgresql
+
+volumes:
+  database:

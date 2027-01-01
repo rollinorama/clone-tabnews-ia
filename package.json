@@ -3,21 +3,26 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "services:up": "docker compose up -d --wait",
+    "services:down": "docker compose down",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
+    "pretest": "npm run services:up",
     "test": "vitest run"
   },
   "dependencies": {
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.30",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
