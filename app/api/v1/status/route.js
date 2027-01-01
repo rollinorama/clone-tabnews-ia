@@ -19,9 +19,6 @@ export async function GET() {
       ) AS opened_connections
   `);
 
-  // erro proposital: versão fixa e errada, para o teste falhar
-  rows[0].version = "18.0";
-
   return Response.json({
     updated_at: new Date().toISOString(),
     dependencies: { database: rows[0] },
