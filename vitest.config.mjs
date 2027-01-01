@@ -6,5 +6,7 @@ process.loadEnvFile(".env.development");
 export default defineConfig({
   test: {
     globalSetup: "./tests/servidor.mjs",
+    // um teste que termina sem executar nenhum expect falha
+    expect: { requireAssertions: true },
   },
 });
