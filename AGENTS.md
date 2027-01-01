@@ -24,6 +24,14 @@ As versões estão no `package.json`.
 - `npm run format`: formata com Prettier
 - `npm run format:check`: confere a formatação
 
+## Git
+
+Siga o GitHub flow:
+
+1. Antes de começar, atualize a `main` (`git fetch origin`) e crie a branch a partir de `origin/main`.
+2. Leve a mudança para a `main` por Pull Request.
+3. Depois do merge, apague a branch remota e a local.
+
 ## Testes
 
 Toda rota precisa de um teste E2E em `tests/`, que acessa o servidor e o banco de verdade, sem mocks.
