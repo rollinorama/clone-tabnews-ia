@@ -1,7 +1,28 @@
 import { Pool } from "pg";
 
+const {
+  DATABASE_URL,
+  POSTGRES_HOST,
+  POSTGRES_PORT,
+  POSTGRES_USER,
+  POSTGRES_PASSWORD,
+  POSTGRES_DB,
+} = process.env;
+
+const host = DATABASE_URL ? new URL(DATABASE_URL).hostname : POSTGRES_HOST;
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  ...(DATABASE_URL
+    ? { connectionString: DATABASE_URL }
+    : {
+        host: POSTGRES_HOST,
+        port: POSTGRES_PORT,
+        user: POSTGRES_USER,
+        password: POSTGRES_PASSWORD,
+        database: POSTGRES_DB,
+      }),
+  // o banco local não tem SSL; fora dele, a conexão é sempre criptografada
+  ssl: !["localhost", "127.0.0.1"].includes(host),
   connectionTimeoutMillis: 5000,
 });
 
